@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Editor Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; margin: 0; padding: 20px; gap: 20px; background: #f9f9f9; }
+        .panel { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .sidebar { width: 300px; display: flex; flex-direction: column; gap: 20px; }
+        .main-editor { flex-grow: 1; }
+        canvas { border: 1px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h3 { margin-top: 0; font-size: 16px; color: #333; }
+        .control-group { margin-bottom: 15px; }
+        button, input[type="file"], input[type="text"], select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        button { background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+        th, td { border: 1px solid #ddd; padding: 6px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        #property-panel { display: none; background: #eef; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="panel">
+        <h3>1. Template Setup</h3>
+        <div class="control-group">
+            <label>Upload Background Image</label>
+            <input type="file" id="bg-upload" accept="image/png, image/jpeg">
+        </div>
+        <button id="add-text-btn">Add Text Node</button>
+    </div>
+
+    <div class="panel" id="property-panel">
+        <h3>Node Properties</h3>
+        <label>Node ID (Used for Mapping)</label>
+        <input type="text" id="node-id-input">
+    </div>
+
+    <div class="panel">
+        <h3>2. Data Injection</h3>
+        <div class="control-group">
+            <label>Upload CSV Data</label>
+            <input type="file" id="csv-upload" accept=".csv">
+        </div>
+        <div id="mapping-container"></div>
+    </div>
+</div>
+
+<div class="main-editor panel">
+    <h3>Canvas Editor</h3>
+    <canvas id="templateCanvas" width="800" height="450"></canvas>
+    
+    <h3 style="margin-top: 20px;">Data Preview (First 5 Rows)</h3>
+    <div id="csv-preview-container" style="overflow-x: auto;"></div>
+</div>
+
+<script type="module" src="editor.js"></script>
+<script type="module" src="data-mapper.js"></script>
+</body>
+</html>
